@@ -13,6 +13,7 @@ import {
   type Board,
   type ColumnId,
 } from "./kanban/types";
+import { ProgressPanel } from "./components/ProgressPanel";
 import "./App.css";
 
 type DragPayload = { cardId: string; fromColumn: ColumnId };
@@ -73,6 +74,8 @@ export default function App() {
         <h1>カンバン</h1>
         <p className="subtitle">ローカル保存 · ドラッグで列を移動</p>
       </header>
+
+      <ProgressPanel board={board} />
 
       <div className="board">
         {COLUMN_IDS.map((columnId) => (
