@@ -19,7 +19,7 @@ export function ProgressPanel({ board }: Props) {
 
   const donutBackground =
     metrics.total === 0
-      ? "conic-gradient(var(--surface-2) 0deg 360deg)"
+      ? "conic-gradient(var(--fill-quaternary) 0deg 360deg)"
       : (() => {
           let angle = 0;
           const stops: string[] = [];
@@ -32,7 +32,7 @@ export function ProgressPanel({ board }: Props) {
             angle = next;
           }
           if (stops.length === 0) {
-            return "conic-gradient(var(--surface-2) 0deg 360deg)";
+            return "conic-gradient(var(--fill-quaternary) 0deg 360deg)";
           }
           return `conic-gradient(${stops.join(", ")})`;
         })();
