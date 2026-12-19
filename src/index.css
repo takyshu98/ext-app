@@ -1,0 +1,162 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Hiragino Sans",
+    system-ui, sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --system-blue: #007aff;
+  --system-indigo: #5856d6;
+  --system-pink: #ff2d55;
+  --system-orange: #ff9500;
+  --system-mint: #00c7be;
+  --system-teal: #30b0c7;
+  --system-purple: #af52de;
+
+  --bg-base: #f2f2f7;
+  --bg-elevated: rgba(255, 255, 255, 0.72);
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --hairline: rgba(0, 0, 0, 0.08);
+  --label: rgba(60, 60, 67, 0.6);
+  --label-strong: rgba(60, 60, 67, 0.85);
+  --text-primary: #1c1c1e;
+  --text-secondary: rgba(60, 60, 67, 0.72);
+  --fill-tertiary: rgba(118, 118, 128, 0.12);
+  --fill-secondary: rgba(120, 120, 128, 0.16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.06);
+  --mesh-a: rgba(0, 122, 255, 0.12);
+  --mesh-b: rgba(88, 86, 214, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --system-blue: #0a84ff;
+    --system-indigo: #5e5ce6;
+    --system-pink: #ff375f;
+    --system-orange: #ff9f0a;
+    --system-mint: #63e6e2;
+    --system-teal: #40c8e0;
+    --system-purple: #bf5af2;
+
+    --bg-base: #000000;
+    --bg-elevated: rgba(28, 28, 30, 0.72);
+    --glass: rgba(44, 44, 46, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --hairline: rgba(255, 255, 255, 0.1);
+    --label: rgba(235, 235, 245, 0.6);
+    --label-strong: rgba(235, 235, 245, 0.85);
+    --text-primary: #f5f5f7;
+    --text-secondary: rgba(235, 235, 245, 0.65);
+    --fill-tertiary: rgba(118, 118, 128, 0.24);
+    --fill-secondary: rgba(120, 120, 128, 0.32);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45), 0 16px 48px rgba(0, 0, 0, 0.35);
+    --mesh-a: rgba(10, 132, 255, 0.18);
+    --mesh-b: rgba(94, 92, 230, 0.14);
+  }
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --system-blue: #007aff;
+  --bg-base: #f2f2f7;
+  --bg-elevated: rgba(255, 255, 255, 0.72);
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --hairline: rgba(0, 0, 0, 0.08);
+  --label: rgba(60, 60, 67, 0.6);
+  --text-primary: #1c1c1e;
+  --text-secondary: rgba(60, 60, 67, 0.72);
+  --fill-tertiary: rgba(118, 118, 128, 0.12);
+  --fill-secondary: rgba(120, 120, 128, 0.16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --mesh-a: rgba(0, 122, 255, 0.12);
+  --mesh-b: rgba(88, 86, 214, 0.1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --system-blue: #0a84ff;
+  --system-indigo: #5e5ce6;
+  --system-pink: #ff375f;
+  --system-orange: #ff9f0a;
+  --system-mint: #63e6e2;
+  --bg-base: #000000;
+  --bg-elevated: rgba(28, 28, 30, 0.72);
+  --glass: rgba(44, 44, 46, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --hairline: rgba(255, 255, 255, 0.1);
+  --text-primary: #f5f5f7;
+  --text-secondary: rgba(235, 235, 245, 0.65);
+  --fill-tertiary: rgba(118, 118, 128, 0.24);
+  --fill-secondary: rgba(120, 120, 128, 0.32);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --mesh-a: rgba(10, 132, 255, 0.18);
+  --mesh-b: rgba(94, 92, 230, 0.14);
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-text);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.47;
+  letter-spacing: -0.01em;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 10% -10%, var(--mesh-a), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 95% 0%, var(--mesh-b), transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
