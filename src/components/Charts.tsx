@@ -131,17 +131,12 @@ function TagCloud({
     <div className="tag-cluster__cloud">
       {tags.map((t, i) => {
         const scale = 0.75 + (t.count / max) * 0.9;
-        const hue = (i * 47 + 280) % 360;
         return (
           <button
             type="button"
             key={t.tag}
-            className="tag-bubble"
-            style={{
-              transform: `scale(${scale})`,
-              background: `hsla(${hue}, 85%, 55%, 0.25)`,
-              borderColor: `hsla(${hue}, 90%, 65%, 0.6)`,
-            }}
+            className={`tag-bubble tag-bubble--${i % 6}`}
+            style={{ transform: `scale(${scale})` }}
             data-tag={t.tag}
           >
             {t.tag}

@@ -15,7 +15,9 @@ import { CategoryBars, DonutChart, FrequencyChart, TagCluster } from "./componen
 import { ClipCard } from "./components/ClipCard";
 import "./App.css";
 
-const CATEGORY_COLORS = ["#ff6bcb", "#5ce1ff", "#ffe566", "#9b7bff", "#ff8a5c", "#6bffb8"];
+const CATEGORY_COLORS = ["#007AFF", "#5856D6", "#FF9500", "#FF2D55", "#00C7BE", "#AF52DE"];
+type ThemeMode = "system" | "light" | "dark";
+const THEME_KEY = "web-clip-theme";
 
 export default function App() {
   const [clips, setClips] = useState<WebClip[]>(() => loadClips());
@@ -25,10 +27,28 @@ export default function App() {
   const [showForm, setShowForm] = useState(false);
   const [importMode, setImportMode] = useState<"json" | "md" | "html" | null>(null);
   const [importText, setImportText] = useState("");
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    const stored = localStorage.getItem(THEME_KEY);
+    return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+  });
 
   useEffect(() => {
     saveClips(clips);
   }, [clips]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "system") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", theme);
+    localStorage.setItem(THEME_KEY, theme);
+  }, [theme]);
+
+  const cycleTheme = () => {
+    setTheme((t) => (t === "system" ? "light" : t === "light" ? "dark" : "system"));
+  };
+
+  const themeLabel =
+    theme === "system" ? "外観: 自動" : theme === "light" ? "外観: ライト" : "外観: ダーク";
 
   useEffect(() => {
     const onTag = (e: Event) => {
@@ -149,15 +169,20 @@ export default function App() {
   return (
     <div className="app">
       <header className="hero">
-        <div className="hero__inner">
-          <p className="hero__kicker">タブ減らし、視界ひろく。</p>
-          <h1 className="hero__title">
-            ウェブクリップ
-            <span className="hero__title-accent">コックピット</span>
-          </h1>
-          <p className="hero__sub">
-            保存したリンクを、熱量とビジュアルで一望。よく開くクリップは光って、すぐ手が届きます。
-          </p>
+        <div className="hero__top">
+          <div className="hero__inner">
+            <p className="hero__kicker">タブ減らし、視界ひろく。</p>
+            <h1 className="hero__title">
+              ウェブクリップ
+              <span className="hero__title-accent">コックピット</span>
+            </h1>
+            <p className="hero__sub">
+              保存したリンクを、熱量とビジュアルで一望。よく開くクリップは光って、すぐ手が届きます。
+            </p>
+          </div>
+          <button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={themeLabel}>
+            {themeLabel}
+          </button>
         </div>
         <div className="hero__stats">
           <StatPill label="クリップ" value={stats.total} />

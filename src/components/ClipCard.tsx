@@ -63,7 +63,7 @@ function ClipMeta({ clip }: { clip: WebClip }) {
   return (
     <div className="clip-card__meta">
       <span className="clip-card__opens" title="累計オープン">
-        🔥 {clip.openCount}
+        {clip.openCount}
       </span>
       <span className="clip-card__time">{recency}</span>
       {clip.tags.length > 0 && (
